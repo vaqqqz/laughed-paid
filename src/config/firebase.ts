@@ -1,12 +1,16 @@
-import { initializeApp } from 'firebase/app';
+import { initializeApp } from "firebase/app";
+import { getAnalytics } from "firebase/analytics";
 
 const firebaseConfig = {
-  apiKey: import.meta.env.VITE_FIREBASE_API_KEY,
-  authDomain: import.meta.env.VITE_FIREBASE_AUTH_DOMAIN,
-  projectId: import.meta.env.VITE_FIREBASE_PROJECT_ID,
-  storageBucket: import.meta.env.VITE_FIREBASE_STORAGE_BUCKET,
-  messagingSenderId: import.meta.env.VITE_FIREBASE_MESSAGING_SENDER_ID,
-  appId: import.meta.env.VITE_FIREBASE_APP_ID,
+  apiKey: "AIzaSyA21hcWg1EuqTYnNE2RZFAUthI51dLNlZs",
+  authDomain: "laughed-paid.firebaseapp.com",
+  projectId: "laughed-paid",
+  storageBucket: "laughed-paid.firebasestorage.app",
+  messagingSenderId: "906068349482",
+  appId: "1:906068349482:web:ecb8c75c75d8add925e953",
+  measurementId: "G-K2C8HYBV0W"
 };
 
-export const app = initializeApp(firebaseConfig);
+// Initialize Firebase
+const app = initializeApp(firebaseConfig);
+const analytics = getAnalytics(app);
