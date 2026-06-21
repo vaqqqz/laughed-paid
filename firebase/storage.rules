@@ -1,0 +1,20 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    // Videos folder
+    match /videos/{allPaths=**} {
+      // Чтение видео: модераторы и стримеры могут читать все
+      // Гости не могут читать напрямую (доступ только через signed URLs или публичные URL)
+      allow read: if request.auth != null && (
+        firestore.get(/databases/(default)/documents/users/(request.auth.uid)).data.role in ['moderator', 'streamer']
+      );
+
+      // Загрузка видео: любой может загружать (зрители отправляют видео)
+      allow write: if request.resource.size < 100 * 1024 * 1024 && // макс 100MB
+                   request.resource.contentType.matches('video/.*');
+
+      // Удаление запрещено через клиентский SDK
+      allow delete: if false;
+    }
+  }
+}
